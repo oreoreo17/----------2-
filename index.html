@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>【〇〇大学】〇〇 〇〇 ポートフォリオ</title>
+    <style>
+        /* =======================================
+   1. リセットと基本スタイル
+   ======================================= */
+:root {
+    /* メインカラー: 深い海のようなネイビー */
+    --main-color: #003366;
+    /* アクセントカラー: 太陽の光のようなゴールド */
+    --accent-color: #FFD700;
+    /* 海の色1: 透明感のあるアクアブルー */
+    --sea-color-light: #52a8c7; 
+    /* 背景色: 砂浜をイメージした淡いベージュ */
+    --background-color: #f7f3e8;
+    /* テキスト色: 読みやすい濃いネイビー */
+    --text-color: #1a1a33;
+    /* サブテキスト色 */
+    --sub-text-color: #495057;
+    /* セクション間の余白 */
+    --section-padding: 80px 0;
+    /* コンテンツ最大幅 */
+    --max-width: 1100px;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    line-height: 1.8;
+    color: var(--text-color);
+    background-color: var(--background-color);
+    scroll-behavior: smooth;
+}
+
+a {
+    text-decoration: none;
+    color: var(--sea-color-light); /* リンクは明るい海の色 */
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: var(--accent-color);
+}
+
+.container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+h2 {
+    font-size: 2.8em; /* フォントサイズを少し上げる */
+    text-align: center;
+    margin-bottom: 50px;
+    color: var(--main-color);
+    position: relative;
+    text-transform: uppercase; /* 大文字にする */
+    font-weight: 900;
+}
+
+h2::after {
+    content: '';
+    display: block;
+    width: 70px; /* 少し長くする */
+    height: 4px; /* 少し太くする */
+    background-color: var(--accent-color);
+    margin: 15px auto 0;
+    border-radius: 2px;
+}
+
+section {
+    padding: var(--section-padding);
+}
+
+/* =======================================
+   2. ヘッダーとナビゲーション
+   ======================================= */
+.header {
+    background-color: var(--main-color); /* ヘッダーを深いネイビーに */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+}
+
+.logo {
+    font-size: 1.6em;
+    font-weight: 800;
+    color: var(--background-color); /* 白文字 */
+    letter-spacing: 1px;
+}
+
+.nav-links li {
+    display: inline-block;
+    margin-left: 30px;
+}
+
+.nav-links a {
+    font-weight: 500;
+    padding: 5px 0;
+    position: relative;
+    color: var(--background-color); /* 白文字 */
+}
+
+.nav-links a:hover {
+    color: var(--accent-color);
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 0;
+    height: 3px;
+    background-color: var(--accent-color); /* ゴールドのアンダーライン */
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+/* =======================================
+   3. ヒーローセクション
+   ======================================= */
+#hero {
+    /* 砂浜から海へのグラデーションをイメージ */
+    background: linear-gradient(180deg, #e0e6f0 0%, #c4d7e0 100%); 
+    padding: 180px 0;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: inset 0 -10px 10px -10px rgba(0, 51, 102, 0.1); /* 波打ち際のような影 */
+}
+
+.hero-content {
+    max-width: 800px;
+}
+
+.hero-content h1 {
+    font-size: 4em;
+    margin-bottom: 15px;
+    color: var(--main-color);
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.hero-content p {
+    font-size: 1.6em;
+    color: var(--sub-text-color);
+    margin-bottom: 40px;
+    font-weight: 300;
+}
+
+.hero-content .name {
+    color: var(--sea-color-light); /* 明るい海の色 */
+    font-weight: 900;
+}
+
+.cta-button {
+    display: inline-block;
+    background-color: var(--sea-color-light);
+    color: var(--main-color);
+    padding: 15px 40px;
+    border-radius: 50px; /* 丸い形に */
+    font-weight: 700;
+    letter-spacing: 1px;
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+    box-shadow: 0 6px 15px rgba(82, 168, 199, 0.4);
+}
+
+.cta-button:hover {
+    background-color: #3b8fa3;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(82, 168, 199, 0.6);
+}
+
+/* =======================================
+   4. 自己紹介セクション (About)
+   ======================================= */
+#about {
+    background-color: var(--background-color); /* 砂浜の色 */
+}
+
+.about-grid {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+}
+
+.profile-info {
+    flex: 1;
+}
+
+.profile-info h3 {
+    font-size: 2em;
+    color: var(--main-color);
+    margin-bottom: 20px;
+    border-bottom: 2px solid var(--sea-color-light);
+    padding-bottom: 5px;
+}
+
+.profile-info p {
+    margin-bottom: 20px;
+}
+
+.gaku-chika {
+    flex: 2;
+    padding: 40px; /* パディングを増やす */
+    border: 1px solid #c4d7e0;
+    /* 波をイメージした複雑なボーダーデザイン */
+    border-top: 5px solid var(--sea-color-light); 
+    background-color: #fcfcfc; 
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.gaku-chika h3 {
+    color: var(--main-color);
+    font-size: 1.8em;
+    margin-bottom: 25px;
+}
+
+.gaku-chika p {
+    margin-bottom: 18px;
+    color: var(--text-color);
+    font-size: 1.1em;
+}
+
+.gaku-chika strong {
+    color: var(--sea-color-light);
+    font-weight: 800;
+}
+
+.gaku-chika .key-takeaway {
+    margin-top: 30px;
+    padding: 20px;
+    background-color: #e0f2f7; /* 薄い海の色 */
+    border-radius: 5px;
+    font-weight: 700;
+    color: var(--main-color);
+    line-height: 1.6;
+    border-left: 5px solid var(--accent-color);
+}
+
+/* =======================================
+   5. スキルセクション (Skills)
+   ======================================= */
+#skills {
+    /* 淡い海の背景色 */
+    background-color: #e0f0f5; 
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.skill-card {
+    background-color: var(--background-color);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 51, 102, 0.1); /* 深いネイビーの影 */
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.skill-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 51, 102, 0.15);
+}
+
+.skill-card h4 {
+    font-size: 1.4em;
+    margin-bottom: 10px;
+    color: var(--main-color);
+    position: relative;
+}
+
+.skill-card h4::before {
+    content: '⚓'; /* 錨の絵文字 */
+    margin-right: 10px;
+    color: var(--accent-color);
+}
+
+.skill-card p {
+    color: var(--sub-text-color);
+    font-size: 1.0em;
+}
+
+/* =======================================
+   6. 作品セクション (Works)
+   ======================================= */
+#works {
+    background-color: var(--background-color);
+}
+
+.works-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+}
+
+.work-item {
+    border: 2px solid #c4d7e0; /* 薄い海の枠線 */
+    border-radius: 10px;
+    overflow: hidden;
+    transition: box-shadow 0.4s ease, transform 0.4s ease;
+    cursor: pointer;
+    background-color: #ffffff;
+}
+
+.work-item:hover {
+    box-shadow: 0 12px 25px rgba(82, 168, 199, 0.3); /* 明るい海の影 */
+    transform: translateY(-8px);
+}
+
+.work-item img {
+    width: 100%;
+    height: 250px; /* 画像の高さを少し上げる */
+    object-fit: cover;
+    display: block;
+    transition: opacity 0.3s ease;
+}
+
+.work-item:hover img {
+    opacity: 0.9;
+}
+
+.work-info {
+    padding: 25px;
+}
+
+.work-info h4 {
+    font-size: 1.5em;
+    color: var(--main-color);
+    margin-bottom: 8px;
+}
+
+.work-info p {
+    color: var(--sub-text-color);
+    font-size: 1.0em;
+}
+
+/* =======================================
+   7. フッター (Contact)
+   ======================================= */
+.footer {
+    background-color: var(--main-color); /* 深いネイビー */
+    color: var(--background-color);
+    text-align: center;
+    padding: 50px 0;
+    font-size: 1.0em;
+}
+
+.contact-info a {
+    color: var(--accent-color);
+    margin: 0 20px;
+    font-weight: 500;
+}
+
+.contact-info {
+    margin-bottom: 20px;
+    font-size: 1.1em;
+}
+
+/* =======================================
+   8. レスポンシブ対応 (モバイル向け)
+   ======================================= */
+@media (max-width: 768px) {
+    h2 {
+        font-size: 2.2em;
+        margin-bottom: 40px;
+    }
+
+    .hero-content h1 {
+        font-size: 3em;
+    }
+
+    .hero-content p {
+        font-size: 1.3em;
+    }
+
+    .navbar {
+        flex-direction: column;
+        padding: 15px 20px;
+    }
+
+    .nav-links {
+        margin-top: 15px;
+    }
+
+    .nav-links li {
+        margin: 0 8px;
+    }
+
+    .about-grid {
+        flex-direction: column;
+    }
+
+    .gaku-chika {
+        margin-top: 30px;
+        border-left: none;
+        border-top: 5px solid var(--accent-color);
+        padding: 30px;
+    }
+
+    section {
+        padding: 60px 0;
+    }
+
+    .cta-button {
+        padding: 12px 30px;
+    }
+}
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="container navbar">
+            <div class="logo">〇〇 〇〇 Portfolio</div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#hero">HOME</a></li>
+                    <li><a href="#about">ABOUT</a></li>
+                    <li><a href="#skills">SKILLS</a></li>
+                    <li><a href="#works">WORKS</a></li>
+                    <li><a href="#contact">CONTACT</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="hero">
+        <div class="hero-content">
+            <p>UI/UXデザインと課題解決に情熱を注ぐ</p>
+            <h1>Web Designer <span class="name">〇〇 〇〇</span></h1>
+            <a href="#works" class="cta-button">作品を見る</a>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <h2>ABOUT ME</h2>
+            <div class="about-grid">
+                <div class="profile-info">
+                    <h3>プロフィール</h3>
+                    <p>〇〇大学 〇〇学部 〇〇学科 4年</p>
+                    <p>デザインの力で人々の日常を少しでも良くしたいと考え、大学でデザインとプログラミングを独学で学び始めました。ユーザー体験を重視した、論理的で使いやすいデザイン設計を得意としています。</p>
+                    <p>趣味はランニングと読書。好奇心旺盛で、新しい技術や知識を貪欲に吸収することを常に意識しています。</p>
+                </div>
+
+                <div class="gaku-chika">
+                    <h3>学業以外で注力したこと (困難な状況への主体的な対応)</h3>
+                    <p>高校三年時、受験の重圧から**不眠症**を患い、日中の学業に集中できないという深刻な課題に直面しました。この目標達成が危うい状況に対し、私は深く眠れた日の経験から「**身体的な疲労**」が有効な解決策だと推測し、現状打破のために行動を始めました。</p>
+                    <p>具体的には、**毎日30分のランニングと筋力トレーニング**を日課に加え、就寝前のリラックス時間を確保するなど、生活リズムの抜本的な改善を自ら実行しました。その結果、この取り組みを**一か月継続**しただけで、病気以前のように安定して眠れるようになり、日中の活動に再び精力的に打ち込めるようになりました。</p>
+                    <p class="key-takeaway">この経験を通じて、困難な状況においても**原因を分析し、粘り強く主体的に解決策を実行する力**を身につけることができたと確信しています。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <div class="container">
+            <h2>SKILLS</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h4>UI/UX Design</h4>
+                    <p>Figma, Adobe XD。ユーザー調査に基づくワイヤーフレーム、プロトタイプ作成、ユーザビリティテストの実施経験。</p>
+                </div>
+                <div class="skill-card">
+                    <h4>Front-end Coding</h4>
+                    <p>HTML5, CSS3 (Sass, Tailwind CSS), JavaScript。レスポンシブデザインとセマンティックなマークアップに対応。</p>
+                </div>
+                <div class="skill-card">
+                    <h4>Creative Suite</h4>
+                    <p>Photoshop、Illustratorを用いた画像・バナー制作、デザインカンプ制作。</p>
+                </div>
+                <div class="skill-card">
+                    <h4>Project Management</h4>
+                    <p>Git/GitHubを用いたバージョン管理、Trello/Notionでのタスク管理。チーム制作における役割遂行能力。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="works">
+        <div class="container">
+            <h2>WORKS</h2>
+            <div class="works-grid">
+                <a href="#" class="work-item">
+                    <img src="[作品1のイメージURLまたはPlaceholder]" alt="作品1イメージ">
+                    <div class="work-info">
+                        <h4>サービス名 [UI/UX設計・デザイン]</h4>
+                        <p>架空の音楽ストリーミングサービスのUI/UXデザイン。離脱率改善を目的とした情報設計。</p>
+                    </div>
+                </a>
+                <a href="#" class="work-item">
+                    <img src="[作品2のイメージURLまたはPlaceholder]" alt="作品2イメージ">
+                    <div class="work-info">
+                        <h4>企業オウンドメディア [フロントエンド実装]</h4>
+                        <p>HTML/CSS/JSを使用したレスポンシブ対応の実装。パフォーマンス最適化に注力。</p>
+                    </div>
+                </a>
+                <a href="#" class="work-item">
+                    <img src="[作品3のイメージURLまたはPlaceholder]" alt="作品3イメージ">
+                    <div class="work-info">
+                        <h4>学内課題 [ブランディング・LP制作]</h4>
+                        <p>新規イベントの企画からロゴ制作、集客のためのランディングページデザインまでを一貫して担当。</p>
+                    </div>
+                </a>
+            </div>
+            </div>
+    </section>
+
+    <footer class="footer" id="contact">
+        <div class="container">
+            <h3>CONTACT</h3>
+            <div class="contact-info">
+                <a href="mailto:your.
